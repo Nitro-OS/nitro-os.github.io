@@ -494,3 +494,10 @@ html.light :not(pre) > code {
 .docs-graph-dialog::backdrop { background: rgb(0 0 0 / .7); backdrop-filter: blur(6px); }
 .docs-graph-dialog .docs-graph-canvas { aspect-ratio: 5 / 4; max-height: 70dvh; }
 .docs-graph-dialog .docs-graph-heading h2 { font-size: 13px; }
+
+.docs-graph-canvas.has-hover .docs-graph-node:not(.is-related) { opacity: .2; }
+.docs-graph-canvas.has-hover .docs-graph-edge:not(.is-connected) { opacity: .12; }
+.docs-graph-node, .docs-graph-edge { transition: opacity 180ms ease, color 180ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .docs-graph-node, .docs-graph-edge { transition: none; }
+}

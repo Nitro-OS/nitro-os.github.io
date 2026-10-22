@@ -469,3 +469,28 @@ html.light :not(pre) > code {
     transform: rotateX(0deg) !important;
   }
 }
+
+/* Documentation relationship graph */
+.docs-graph { margin-bottom: 1.5rem; }
+.docs-graph-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; }
+.docs-graph-heading h2 { font: inherit; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: var(--color-text-muted); }
+.docs-graph-heading button, .docs-graph-controls button { cursor: pointer; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); color: var(--color-text-muted); width: 28px; height: 28px; }
+.docs-graph button:hover, .docs-graph button:focus-visible { color: var(--color-accent); border-color: var(--color-accent); }
+.docs-graph-view { position: relative; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); overflow: hidden; }
+.docs-graph-controls { position: absolute; z-index: 1; display: flex; gap: 4px; right: 8px; top: 8px; }
+.docs-graph-canvas { display: block; width: 100%; aspect-ratio: 1; cursor: grab; touch-action: none; }
+.docs-graph-canvas:active { cursor: grabbing; }
+.docs-graph-edge { stroke: var(--color-border); stroke-width: 1.4; }
+.docs-graph-edge.is-connected { stroke: var(--color-accent); opacity: .55; }
+.docs-graph-node { color: var(--color-text-dim); cursor: pointer; outline: none; }
+.docs-graph-node circle { fill: currentColor; stroke: var(--color-surface); stroke-width: 3; }
+.docs-graph-node.is-related { color: var(--color-text-muted); }
+.docs-graph-node.is-current, .docs-graph-node:hover, .docs-graph-node:focus-visible { color: var(--color-accent); }
+.docs-graph-node:focus-visible circle { stroke: var(--color-text); }
+.docs-graph-node text { font-size: 12px; fill: var(--color-text); paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; opacity: 0; pointer-events: none; }
+.docs-graph-node .show-label, .docs-graph-node:hover text, .docs-graph-node:focus-visible text { opacity: 1; }
+.docs-graph-hint { padding: 0 10px 10px; text-align: center; font-size: 10px; color: var(--color-text-dim); }
+.docs-graph-dialog { margin: auto; width: min(960px, 94vw); max-height: 90dvh; padding: 20px; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-bg); color: var(--color-text); }
+.docs-graph-dialog::backdrop { background: rgb(0 0 0 / .7); backdrop-filter: blur(6px); }
+.docs-graph-dialog .docs-graph-canvas { aspect-ratio: 5 / 4; max-height: 70dvh; }
+.docs-graph-dialog .docs-graph-heading h2 { font-size: 13px; }

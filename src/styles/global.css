@@ -412,7 +412,6 @@ html.light :not(pre) > code {
   font-size: 0.85em !important;
 }
 
-/* Keep screenshot transitions independent of the laptop's opening animation. */
 .showcase-screen {
   visibility: hidden;
   transform: translateX(var(--screen-offset, 100%));
@@ -424,7 +423,6 @@ html.light :not(pre) > code {
   transition-delay: 0s;
 }
 
-/* 3D Laptop Animation Styles */
 .laptop-stage {
   perspective: 1800px;
   perspective-origin: 50% 25%;
@@ -437,19 +435,7 @@ html.light :not(pre) > code {
 .laptop-lid {
   transform-origin: bottom center;
   transform-style: preserve-3d;
-  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
-}
-
-.laptop-face-front {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.laptop-face-back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: rotateY(180deg) rotateZ(180deg);
 }
 
 .laptop-base {
@@ -470,12 +456,12 @@ html.light :not(pre) > code {
   }
 }
 
-/* Documentation relationship graph */
 .docs-graph { margin-bottom: 1.5rem; }
 .docs-graph-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; }
 .docs-graph-heading h2 { font: inherit; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: var(--color-text-muted); }
 .docs-graph-heading button, .docs-graph-controls button { cursor: pointer; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); color: var(--color-text-muted); width: 28px; height: 28px; }
-.docs-graph button:hover, .docs-graph button:focus-visible { color: var(--color-accent); border-color: var(--color-accent); }
+.docs-graph button:hover:not(:disabled), .docs-graph button:focus-visible { color: var(--color-accent); border-color: var(--color-accent); }
+.docs-graph button:disabled { opacity: .4; cursor: default; }
 .docs-graph-view { position: relative; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); overflow: hidden; }
 .docs-graph-controls { position: absolute; z-index: 1; display: flex; gap: 4px; right: 8px; top: 8px; }
 .docs-graph-canvas { display: block; width: 100%; aspect-ratio: 1; cursor: grab; touch-action: none; }

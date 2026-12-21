@@ -50,3 +50,5 @@ export const TABS = [
     ],
   },
 ] as const satisfies readonly ShowcaseTab[];
+
+export const SHOWCASE_SCREENSHOTS: readonly Subtab[] = TABS.flatMap((tab) => tab.subtabs);

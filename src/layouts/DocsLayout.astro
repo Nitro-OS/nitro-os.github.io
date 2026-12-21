@@ -1,4 +1,7 @@
 ---
+import { getCollection } from "astro:content";
+import DocsGraph from "../components/solid/DocsGraph";
+import { buildDocsGraph } from "../lib/docsGraph";
 import Layout from "./Layout.astro";
 import DocsHeader from "../components/docs/DocsHeader.astro";
 import DocsSidebar from "../components/docs/DocsSidebar.astro";
@@ -12,6 +15,13 @@ interface Props {
 
 const { slug } = Astro.props;
 const currentDoc = docsData[slug] || docsData["introduction"];
+const entries = await getCollection("docs");
+const graph = buildDocsGraph(entries.map(entry => {
+  const id = entry.id.replace(/\.mdx?$/, "");
+  const navigation = docsData[id];
+  return { id, title: entry.data.title, body: entry.body,
+    links: [navigation?.prev?.href, navigation?.next?.href].filter((href): href is string => !!href) };
+}));
 const pageTitle = `${currentDoc.title} | Nitro OS Documentation`;
 ---
 
@@ -23,10 +33,14 @@ const pageTitle = `${currentDoc.title} | Nitro OS Documentation`;
       <DocsSidebar currentSlug={slug} />
 
       <main class="flex-1 py-8 overflow-hidden min-w-0">
+        <details class="xl:hidden mb-6 rounded-xl border border-border p-3">
+          <summary class="cursor-pointer text-sm text-text-muted">Explore documentation graph</summary>
+          <DocsGraph graph={graph} currentSlug={slug} client:visible />
+        </details>
         <slot />
       </main>
 
-      <DocsTOC headings={currentDoc.headings} slug={slug} />
+      <DocsTOC headings={currentDoc.headings} slug={slug} graph={graph} />
     </div>
 
     <DocsSearchModal />

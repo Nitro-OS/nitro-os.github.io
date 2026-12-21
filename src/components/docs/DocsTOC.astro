@@ -1,12 +1,12 @@
 ---
 import DocsGraph from "../solid/DocsGraph";
-import type { DocsGraph as GraphData } from "../../lib/docsGraph";
+import type { DocsGraphData } from "../../lib/docsGraph";
 import type { DocHeading } from "../../data/docsContent";
 
 interface Props {
   headings: DocHeading[];
   slug: string;
-  graph: GraphData;
+  graph: DocsGraphData;
 }
 
 const { headings, slug, graph } = Astro.props;
